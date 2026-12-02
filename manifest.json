@@ -1,0 +1,37 @@
+{
+  "name": "Yazan's Camel - جمل يزن",
+  "short_name": "Yazan's Camel",
+  "description": "جمل بيجري جنب الأهرامات، اجمع البلح واهرب من الصبار.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#f4c66b",
+  "theme_color": "#f4c66b",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
