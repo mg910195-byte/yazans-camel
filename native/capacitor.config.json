@@ -1,0 +1,8 @@
+{
+  "appId": "com.sadaqajariya.yazanscamel",
+  "appName": "Yazan's Camel",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#8fd3f4"
+  }
+}

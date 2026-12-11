@@ -1,0 +1,16 @@
+{
+  "appId": "com.sadaqajariya.yazanscamel",
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "orientation": "sensorLandscape",
+  "admobAppId": "ca-app-pub-3940256099942544~3347511713",
+  "web": [
+    "index.html",
+    "manifest.json",
+    "privacy.html",
+    "icon-192.png",
+    "icon-512.png",
+    "fonts"
+  ],
+  "note": "admobAppId: حط رقم التطبيق من AdMob مكان رقم الاختبار ده قبل الرفع"
+}

@@ -58,12 +58,25 @@ canvas{display:block;width:100%;height:100%}
  <div id="lvl" hidden></div>
  <div class="ov" id="start"><div class="box"><h1>جمل يزن</h1><div class="en">Yazan's Camel</div><p>دوس على الشاشة عشان الجمل ينط 🐪</p><p>دوس مرتين وهو في الهوا عشان ينط أعلى</p><p>اجمع البلح واهرب من الصبار 🌵</p><p class="tip">كل مرحلة أصعب من اللي قبلها، وفيها مفاجآت جديدة 🦅🦂</p><button class="go" id="play">يلا نجري</button><br><button class="go sm" id="shopB">🐪 جِمالي (<span id="bankS">٠</span> 🌴)</button><p class="tip">📱 لف الموبايل بالعرض عشان تشوف أحسن</p><p class="tip" id="bestS"></p><p class="tip"><a href="privacy.html">سياسة الخصوصية</a></p><p class="credit">Directed by Mostafa Gamal</p></div></div>
  <div class="ov" id="shop" hidden><div class="box"><h1 style="font-size:36px">اختار جملك</h1><p>عندك <b id="bank2">٠</b> بلحة 🌴</p><div class="skins" id="skins"></div><button class="go" id="shopX">رجوع</button></div></div>
- <div class="ov" id="over" hidden><div class="box"><h1>برافو!</h1><div class="big" id="final"></div><p id="stg"></p><p id="sum"></p><p id="rec"></p><button class="go" id="again">العب تاني</button><br><button class="go sm" id="home">القايمة</button></div></div>
+ <div class="ov" id="over" hidden><div class="box"><h1>برافو!</h1><div class="big" id="final"></div><p id="stg"></p><p id="sum"></p><p id="rec"></p><button class="go" id="rev">🎬 إعلان قصير = كمّل ❤️</button><br><button class="go sm" id="again">العب تاني</button><br><button class="go sm" id="home">القايمة</button></div></div>
  <div class="ov" id="paused" hidden><div class="box"><h1>استراحة</h1><button class="go" id="resume">كمّل</button><br><button class="go sm" id="quit">القايمة</button></div></div>
 </div>
 <script>
 {
 const $=id=>document.getElementById(id);
+/* ===== الإعلانات (AdMob) — شغالة بس في نسخة أندرويد، وعلى الويب مفيش إعلانات =====
+   أرقام الإعلانات دي أرقام اختبار من جوجل، وهتتغير بأرقامك الحقيقية من AdMob قبل الرفع */
+const ADS={rewarded:'ca-app-pub-3940256099942544/5224354917',interstitial:'ca-app-pub-3940256099942544/1033173712'};
+const Ads=(()=>{const P=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.Ads)||null;
+ let lastI=Date.now();
+ const loadR=()=>{if(P)P.loadRewarded({id:ADS.rewarded}).catch(()=>{})},loadI=()=>{if(P)P.loadInterstitial({id:ADS.interstitial}).catch(()=>{})};
+ if(P)P.init().then(()=>{loadR();loadI()}).catch(()=>{});
+ return{native:!!P,
+  /* إعلان بمكافأة: اللعيب هو اللي بيختاره. لو مفيش إعلان متاح بياخد المكافأة برضه */
+  async reward(){if(!P)return true;try{const r=await P.showRewarded();loadR();return r.shown?!!r.rewarded:true}catch(e){return true}},
+  /* إعلان بين المراحل: مش أكتر من مرة كل كام دقيقة */
+  async inter(gap){if(!P||Date.now()-lastI<gap)return;try{const r=await P.showInterstitial();if(r.shown)lastI=Date.now();loadI()}catch(e){}}}})();
+
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const store={get(k,f){try{const v=localStorage.getItem('gamal_'+k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem('gamal_'+k,JSON.stringify(v))}catch(e){}}};
 const cv=$('c'),cx=cv.getContext('2d');
@@ -88,10 +101,10 @@ const SKINS=[{id:'plain',n:'جمل يزن',e:'🐪',p:0},{id:'fez',n:'الطرب
 let bank=store.get('bank',0),owned=store.get('owned',['plain']),skin=store.get('skin','plain');
 
 let st='menu',cam,obs,dts,pws,parts,speed,dist,dates,hearts,inv,shield,magnet,nextO,spawnD,spawnP,t=0,best=store.get('best',0),last=0;
-let stage=0,bt,stars=[];
+let stage=0,bt,stars=[],banked=0,revived=false,overs=0;
 for(let i=0;i<40;i++)stars.push([Math.random(),Math.random()*.7,Math.random()*1.5+.5]);
 function banner(m,sub){const b=$('lvl');b.innerHTML=m+(sub?'<small>'+sub+'</small>':'');b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';clearTimeout(bt);bt=setTimeout(()=>b.hidden=true,sub?2600:1600)}
-function reset(){cam={x:80,y:GROUND,vy:0,jumps:0};obs=[];dts=[];pws=[];parts=[];speed=200;stage=0;dist=0;dates=0;hearts=3;inv=0;shield=0;magnet=0;nextO=W+260;spawnD=.6;spawnP=18;hud()}
+function reset(){banked=0;revived=false;cam={x:80,y:GROUND,vy:0,jumps:0};obs=[];dts=[];pws=[];parts=[];speed=200;stage=0;dist=0;dates=0;hearts=3;inv=0;shield=0;magnet=0;nextO=W+260;spawnD=.6;spawnP=18;hud()}
 function hud(){$('hearts').textContent='❤️'.repeat(hearts)+'🤍'.repeat(Math.max(0,3-hearts));$('dates').textContent=ar(dates);$('dist').textContent=ar(Math.floor(dist));
  const a=stageStart(stage),b=stageStart(stage+1);$('stageT').textContent='المرحلة '+ar(stage+1)+' '+TIMES[stage%5].e;$('sbar').style.width=Math.min(100,(dist-a)/(b-a)*100)+'%';
  $('pw').innerHTML=(shield>0?'<div class="pill">🛡️ '+ar(Math.ceil(shield))+'</div>':'')+(magnet>0?'<div class="pill">🧲 '+ar(Math.ceil(magnet))+'</div>':'')}
@@ -103,7 +116,14 @@ addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preven
 function show(id){['start','over','paused','shop'].forEach(k=>$(k).hidden=k!==id)}
 function begin(){reset();st='play';show(null);$('stageBox').hidden=false;tone([520,660,780]);banner('المرحلة ١ '+TIMES[0].e,'يلا يا بطل!');if(!(history.state&&history.state.g))history.pushState({g:1},'')}
 function toMenu(){st='menu';reset();$('stageBox').hidden=true;$('lvl').hidden=true;menuInfo();show('start')}
-$('play').onclick=begin;$('again').onclick=begin;$('home').onclick=toMenu;$('quit').onclick=toMenu;
+$('play').onclick=begin;$('quit').onclick=toMenu;
+/* إعلان بين الجولات: كل 3 مرات خسارة، ومش أكتر من مرة كل كام دقيقة */
+const afterOver=async f=>{if(++overs%3===0)await Ads.inter(150000);f()};
+$('again').onclick=()=>afterOver(begin);$('home').onclick=()=>afterOver(toMenu);
+/* كمّل بعد إعلان بمكافأة: مرة واحدة في الجولة */
+$('rev').onclick=async()=>{if(revived)return;if(!await Ads.reward())return;revived=true;hearts=1;inv=2.5;shield=0;
+ obs=obs.filter(o=>o.x>W);nextO=W+220;cam.y=GROUND;cam.vy=0;cam.jumps=0;st='play';show(null);$('stageBox').hidden=false;last=performance.now();hud();banner('كمّل يا بطل! ❤️');
+ if(!(history.state&&history.state.g))history.pushState({g:1},'')};
 function pause(){if(st==='play'){st='pause';show('paused')}}
 $('pause').onclick=pause;
 $('resume').onclick=()=>{st='play';show(null);last=performance.now();if(!(history.state&&history.state.g))history.pushState({g:1},'')};
@@ -119,7 +139,7 @@ $('skins').onclick=e=>{const b=e.target.closest('.sk');if(!b||b.disabled)return;
  skin=s.id;store.set('skin',skin);renderShop()};
 
 function end(){st='over';const d=Math.floor(dist),nb=d>best;if(nb){best=d;store.set('best',best)}
- bank+=dates;store.set('bank',bank);
+ bank+=dates-banked;banked=dates;store.set('bank',bank);$('rev').hidden=revived;
  $('final').textContent=ar(d)+' متر';$('stg').textContent='وصلت للمرحلة '+ar(stage+1)+' '+TIMES[stage%5].e;$('sum').textContent='جمعت '+ar(dates)+' بلحة 🌴 (معاك '+ar(bank)+')';$('rec').textContent=nb?'🏆 رقم قياسي جديد!':'أحسن نتيجة: '+ar(best)+' متر';
  $('stageBox').hidden=true;show('over');tone([660,520,440,660],'triangle',.25)}
 
