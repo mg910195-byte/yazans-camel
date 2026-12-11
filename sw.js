@@ -1,5 +1,5 @@
-const CACHE='yazans-camel-v2';
-const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','privacy.html'];
+const CACHE='yazans-camel-v3';
+const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','privacy.html','fonts/baloo-bhaijaan2.woff'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 /* الصفحة نفسها: من النت الأول عشان التحديثات توصل على طول، ولو مفيش نت من الكاش */
