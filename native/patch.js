@@ -3,15 +3,14 @@ const fs = require("fs"), path = require("path");
 const A = path.join(__dirname, "android");
 const cfg = require("./build.json");
 
-// 1) المانيفست: رقم تطبيق AdMob، اتجاه الشاشة، ومن غير Advertising ID (شرط ألعاب الأطفال)
+// 1) المانيفست: رقم تطبيق AdMob واتجاه الشاشة.
+//    معرّف الإعلانات (AD_ID) موجود عشان إعلانات اللي 13 وأكبر، والأطفال بيتعلّموا "موجه للأطفال" فالمعرّف مش بيتبعت معاهم.
 const mf = path.join(A, "app/src/main/AndroidManifest.xml");
 let m = fs.readFileSync(mf, "utf8");
 if (!m.includes("xmlns:tools")) m = m.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ');
 if (!m.includes("gms.ads.APPLICATION_ID")) m = m.replace(/<\/application>/, `    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${cfg.admobAppId}" />
     </application>`);
-if (!m.includes("permission.AD_ID")) m = m.replace(/<\/manifest>\s*$/, `    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
-</manifest>
-`);
+m = m.replace(/\s*<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" \/>/, "");
 m = m.replace(/(<activity[^>]*?android:name="\.MainActivity")/, `$1 android:screenOrientation="${cfg.orientation}"`);
 fs.writeFileSync(mf, m);
 
@@ -19,6 +18,7 @@ fs.writeFileSync(mf, m);
 const bg = path.join(A, "app/build.gradle");
 let g = fs.readFileSync(bg, "utf8");
 if (!g.includes("play-services-ads")) g = g.replace(/dependencies\s*\{/, "dependencies {\n    implementation 'com.google.android.gms:play-services-ads:24.4.0'");
+if (!g.includes("user-messaging-platform")) g = g.replace(/dependencies\s*\{/, "dependencies {\n    implementation 'com.google.android.ump:user-messaging-platform:3.2.0'");
 g = g.replace(/versionCode\s+\d+/, "versionCode " + cfg.versionCode).replace(/versionName\s+"[^"]*"/, `versionName "${cfg.versionName}"`);
 fs.writeFileSync(bg, g);
 

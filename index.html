@@ -46,6 +46,25 @@ canvas{display:block;width:100%;height:100%}
 .sk.on{border-color:var(--coral)}
 .sk[disabled]{opacity:.5;cursor:default}
 @media (max-height:440px){.box{padding:12px 18px;border-radius:24px}.box h1{font-size:34px}.box p{font-size:15px;margin:2px 0}.box .big{font-size:40px}.go{min-height:48px;font-size:21px;margin-top:8px;padding:6px 26px}.go.sm{font-size:17px;min-height:44px}.tip{font-size:13px!important}}
+
+#giftB{position:relative}
+#gdot{position:absolute;top:2px;inset-inline-end:6px;width:13px;height:13px;border-radius:50%;background:#e0263f;border:2px solid #fff}
+.giftbox{max-width:560px}.giftbox h1{font-size:34px}.agebox h1{font-size:38px}
+.go[disabled]{opacity:.5;cursor:default}
+
+.agebox select{display:block;width:100%;margin:12px 0;padding:10px;border-radius:14px;border:2px solid currentColor;background:transparent;color:inherit;font:700 20px/1.3 inherit;min-height:48px}
+.agebox select option{color:#222}
+.gtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.gt{border-radius:14px;padding:6px 2px;background:rgba(127,127,127,.15);display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.gt small{font-size:12px;opacity:.75}.gt b{font-size:22px}.gt span{font-weight:800;font-size:15px}
+.gt.got{opacity:.5}.gt.now{outline:3px solid #ffb000;background:rgba(255,190,0,.25);animation:gpulse 1.2s ease-in-out infinite}
+.gt.big7{grid-column:span 2}
+.grow{display:grid;gap:8px}
+#gmsg{font-weight:700;margin:6px 0}
+@keyframes gpulse{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.gt.now{animation:none}}
+
+.gtiles{grid-template-columns:repeat(7,minmax(0,1fr))}.gt.big7{grid-column:auto}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -56,9 +75,11 @@ canvas{display:block;width:100%;height:100%}
  <div class="stage" id="stageBox" hidden><b id="stageT">المرحلة ١</b><div class="sbar"><i id="sbar"></i></div></div>
  <div class="pw" id="pw"></div>
  <div id="lvl" hidden></div>
- <div class="ov" id="start"><div class="box"><h1>جمل يزن</h1><div class="en">Yazan's Camel</div><p>دوس على الشاشة عشان الجمل ينط 🐪</p><p>دوس مرتين وهو في الهوا عشان ينط أعلى</p><p>اجمع البلح واهرب من الصبار 🌵</p><p class="tip">كل مرحلة أصعب من اللي قبلها، وفيها مفاجآت جديدة 🦅🦂</p><button class="go" id="play">يلا نجري</button><br><button class="go sm" id="shopB">🐪 جِمالي (<span id="bankS">٠</span> 🌴)</button><p class="tip">📱 لف الموبايل بالعرض عشان تشوف أحسن</p><p class="tip" id="bestS"></p><p class="tip"><a href="privacy.html">سياسة الخصوصية</a></p><p class="credit">Directed by Mostafa Gamal</p></div></div>
+ <div class="ov" id="start"><div class="box"><h1>جمل يزن</h1><div class="en">Yazan's Camel</div><p>دوس على الشاشة عشان الجمل ينط 🐪</p><p>دوس مرتين وهو في الهوا عشان ينط أعلى</p><p>اجمع البلح واهرب من الصبار 🌵</p><p class="tip">كل مرحلة أصعب من اللي قبلها، وفيها مفاجآت جديدة 🦅🦂</p><button class="go" id="play">يلا نجري</button><br><button class="go sm" id="shopB">🐪 جِمالي (<span id="bankS">٠</span> 🌴)</button> <button class="go sm" id="giftB">🎁 هدية اليوم<i id="gdot" hidden></i></button><p class="tip">📱 لف الموبايل بالعرض عشان تشوف أحسن</p><p class="tip" id="bestS"></p><p class="tip"><a href="privacy.html">سياسة الخصوصية</a></p><p class="credit">Directed by Mostafa Gamal</p></div></div>
  <div class="ov" id="shop" hidden><div class="box"><h1 style="font-size:36px">اختار جملك</h1><p>عندك <b id="bank2">٠</b> بلحة 🌴</p><div class="skins" id="skins"></div><button class="go" id="shopX">رجوع</button></div></div>
  <div class="ov" id="over" hidden><div class="box"><h1>برافو!</h1><div class="big" id="final"></div><p id="stg"></p><p id="sum"></p><p id="rec"></p><button class="go" id="rev">🎬 إعلان قصير = كمّل ❤️</button><br><button class="go sm" id="again">العب تاني</button><br><button class="go sm" id="home">القايمة</button></div></div>
+<div class="ov" id="age" hidden><div class="box agebox"><h1>أهلًا بيك! 👋</h1><p>اتولدت سنة كام؟</p><select id="ageY" aria-label="سنة الميلاد"></select><button class="go" id="ageOk" disabled>تمام</button></div></div>
+<div class="ov" id="gift" hidden><div class="box giftbox"><h1>🎁 هدية اليوم</h1><div class="gtiles" id="gtiles"></div><div id="gmsg"></div><div class="grow" id="gbtns"><button class="go" id="gx2">🎬 إعلان قصير = الهدية ×٢</button><button class="go sm" id="gx1">خد الهدية</button></div><button class="go sm" id="gclose" hidden>رجوع</button></div></div>
  <div class="ov" id="paused" hidden><div class="box"><h1>استراحة</h1><button class="go" id="resume">كمّل</button><br><button class="go sm" id="quit">القايمة</button></div></div>
 </div>
 <script>
@@ -70,12 +91,14 @@ const ADS={rewarded:'ca-app-pub-3940256099942544/5224354917',interstitial:'ca-ap
 const Ads=(()=>{const P=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.Ads)||null;
  let lastI=Date.now();
  const loadR=()=>{if(P)P.loadRewarded({id:ADS.rewarded}).catch(()=>{})},loadI=()=>{if(P)P.loadInterstitial({id:ADS.interstitial}).catch(()=>{})};
- if(P)P.init().then(()=>{loadR();loadI()}).catch(()=>{});
- return{native:!!P,
+ /* الإعلانات بتبدأ بعد سؤال السن: تحت 13 إعلانات أطفال، 13 وأكبر إعلانات عادية */
+ let on=false;
+ const start=child=>{if(!P||on)return;on=true;P.init({child:!!child}).then(()=>{loadR();loadI()}).catch(()=>{})};
+ return{native:!!P,start,
   /* إعلان بمكافأة: اللعيب هو اللي بيختاره. لو مفيش إعلان متاح بياخد المكافأة برضه */
-  async reward(){if(!P)return true;try{const r=await P.showRewarded();loadR();return r.shown?!!r.rewarded:true}catch(e){return true}},
+  async reward(){if(!P||!on)return true;try{const r=await P.showRewarded();loadR();return r.shown?!!r.rewarded:true}catch(e){return true}},
   /* إعلان بين المراحل: مش أكتر من مرة كل كام دقيقة */
-  async inter(gap){if(!P||Date.now()-lastI<gap)return;try{const r=await P.showInterstitial();if(r.shown)lastI=Date.now();loadI()}catch(e){}}}})();
+  async inter(gap){if(!P||!on||Date.now()-lastI<gap)return;try{const r=await P.showInterstitial();if(r.shown)lastI=Date.now();loadI()}catch(e){}}}})();
 
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const store={get(k,f){try{const v=localStorage.getItem('gamal_'+k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem('gamal_'+k,JSON.stringify(v))}catch(e){}}};
@@ -108,7 +131,7 @@ function reset(){banked=0;revived=false;cam={x:80,y:GROUND,vy:0,jumps:0};obs=[];
 function hud(){$('hearts').textContent='❤️'.repeat(hearts)+'🤍'.repeat(Math.max(0,3-hearts));$('dates').textContent=ar(dates);$('dist').textContent=ar(Math.floor(dist));
  const a=stageStart(stage),b=stageStart(stage+1);$('stageT').textContent='المرحلة '+ar(stage+1)+' '+TIMES[stage%5].e;$('sbar').style.width=Math.min(100,(dist-a)/(b-a)*100)+'%';
  $('pw').innerHTML=(shield>0?'<div class="pill">🛡️ '+ar(Math.ceil(shield))+'</div>':'')+(magnet>0?'<div class="pill">🧲 '+ar(Math.ceil(magnet))+'</div>':'')}
-function menuInfo(){$('bestS').textContent=best?'أحسن نتيجة: '+ar(best)+' متر':'';$('bankS').textContent=ar(bank)}
+function menuInfo(){$('bestS').textContent=best?'أحسن نتيجة: '+ar(best)+' متر':'';$('bankS').textContent=ar(bank);try{$('gdot').hidden=!Gift.ready()}catch(e){}}
 menuInfo();
 function jump(){if(st!=='play')return;if(cam.jumps<2){cam.vy=cam.jumps?-640:-760;cam.jumps++;tone(cam.jumps>1?[700,900]:[500,700])}}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
@@ -282,7 +305,39 @@ function draw(){cx.setTransform(S,0,0,S,0,OY*S);bg();
 function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;
  if(st==='play')update(dt);else if(st==='menu'){t+=dt;speed=200;cam.y=GROUND}
  draw();requestAnimationFrame(loop)}
-reset();requestAnimationFrame(loop);
+
+const KEY_AGE='gamal_age',KEY_GIFT='gamal_gift',GIFTS=[20,30,40,60,80,100,200],GIFT_ICON='🌴';
+
+/* ===== سؤال السن (محايد): بنحفظ بس "أقل من 13" أو "13 وأكبر" على الجهاز، مش سنة الميلاد ===== */
+const AgeGate={get(){try{return localStorage.getItem(KEY_AGE)}catch(e){return null}},
+ set(v){try{localStorage.setItem(KEY_AGE,v)}catch(e){}},
+ years(){const y=new Date().getFullYear();let h='<option value="" selected disabled>اختار السنة</option>';for(let i=y;i>=y-100;i--)h+=`<option value="${i}">${i}</option>`;return h},
+ /* لو الفرق 13 أو أقل ممكن يكون لسه تحت 13، فبنعتبره طفل عشان نكون في الأمان */
+ group(year){return new Date().getFullYear()-year<=13?'kid':'teen'}};
+/* ===== الهدية اليومية: 7 أيام، ولو فوّت يوم بتكمل من مكانك ===== */
+const Gift={day(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},
+ load(){try{return JSON.parse(localStorage.getItem(KEY_GIFT))||{n:0,last:''}}catch(e){return{n:0,last:''}}},
+ ready(){return this.load().last!==this.day()},
+ idx(){return this.load().n%7},
+ claim(){const g=this.load();const i=g.n%7;g.n++;g.last=this.day();try{localStorage.setItem(KEY_GIFT,JSON.stringify(g))}catch(e){}return GIFTS[i]}};
+const arN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function giftTiles(){const i=Gift.idx(),ready=Gift.ready(),done=ready?i:(i===0?7:i);
+ return GIFTS.map((v,k)=>{const cls=k<done?'got':(ready&&k===i?'now':'');return`<div class="gt ${cls}${k===6?' big7':''}"><small>يوم ${arN(k+1)}</small><b>${k<done?'✔':GIFT_ICON}</b><span>${arN(v)}</span></div>`}).join('')}
+
+const GIFT_ADD=v=>{bank+=v;store.set('bank',bank)},GIFT_AFTER=()=>{menuInfo()};
+
+let gBusy=false;
+function openGift(){$('gtiles').innerHTML=giftTiles();const r=Gift.ready();$('gbtns').hidden=!r;$('gclose').hidden=r;
+ $('gmsg').textContent=r?'هديتك النهارده: '+arN(GIFTS[Gift.idx()])+' '+GIFT_ICON:'رجّع بكرة لهدية جديدة 🎁';$('gift').hidden=false}
+async function takeGift(x2){if(gBusy||!Gift.ready())return;gBusy=true;let m=1;
+ try{if(x2){if(!await Ads.reward())return;m=2}const v=Gift.claim()*m;GIFT_ADD(v);tone([660,880,1100]);
+ $('gtiles').innerHTML=giftTiles();$('gbtns').hidden=true;$('gclose').hidden=false;$('gmsg').textContent='+'+arN(v)+' '+GIFT_ICON+' 🎉'}finally{gBusy=false}}
+$('gx2').onclick=()=>takeGift(true);$('gx1').onclick=()=>takeGift(false);
+$('gclose').onclick=()=>{$('gift').hidden=true;GIFT_AFTER()};$('giftB').onclick=openGift;
+$('ageY').onchange=()=>{$('ageOk').disabled=!$('ageY').value};
+$('ageOk').onclick=()=>{if(!$('ageY').value)return;const g=AgeGate.group(+$('ageY').value);AgeGate.set(g);$('age').hidden=true;Ads.start(g==='kid');if(Gift.ready())openGift()};
+function gateStart(){const a=AgeGate.get();if(a){Ads.start(a==='kid');if(Gift.ready())openGift()}else{$('ageY').innerHTML=AgeGate.years();$('age').hidden=false}}
+reset();requestAnimationFrame(loop);gateStart();menuInfo();
 /* للاختبار بس */
 window.__camel={get s(){return{st,stage,dist,hearts,speed}},get obs(){return obs},get cam(){return cam},jump,set dist(v){dist=v},set hearts(v){hearts=v}};
 }
