@@ -65,6 +65,21 @@ canvas{display:block;width:100%;height:100%}
 @media(prefers-reduced-motion:reduce){.gt.now{animation:none}}
 
 .gtiles{grid-template-columns:repeat(7,minmax(0,1fr))}.gt.big7{grid-column:auto}
+
+#misB{position:relative}
+#mdot{position:absolute;top:2px;inset-inline-end:6px;width:13px;height:13px;border-radius:50%;background:#e0263f;border:2px solid #fff}
+.misbox{max-width:520px}.misbox h1{font-size:32px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border-radius:16px;padding:8px 12px;margin:8px 0;box-shadow:0 3px 0 #e2cfa8;text-align:start}
+.mrow b{font-size:16px;display:block;line-height:1.3}.mrow small{font-size:14px;opacity:.75}
+.mbar{height:8px;border-radius:6px;background:#f0e2c4;overflow:hidden;margin-top:4px}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd65a,var(--coral))}
+.mrow .go{margin:0;min-height:44px;font-size:18px;padding:4px 16px}
+.mok{font-size:22px}
+.uph{font-size:22px;margin:14px 0 4px}
+.ups{display:grid;gap:8px}
+.up{border:0;background:#fff;border-radius:16px;padding:8px 12px;font:800 16px "Baloo Bhaijaan 2",sans-serif;color:var(--ink);box-shadow:0 3px 0 #e2cfa8;min-height:56px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;cursor:pointer}
+.up .e{font-size:28px}.up small{display:block;font-size:13px;opacity:.75}.up[disabled]{opacity:.55;cursor:default}
+.dots{letter-spacing:2px;color:var(--coral)}
+.mnew{font-weight:800;color:#2f8a3a}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -75,11 +90,12 @@ canvas{display:block;width:100%;height:100%}
  <div class="stage" id="stageBox" hidden><b id="stageT">المرحلة ١</b><div class="sbar"><i id="sbar"></i></div></div>
  <div class="pw" id="pw"></div>
  <div id="lvl" hidden></div>
- <div class="ov" id="start"><div class="box"><h1>جمل يزن</h1><div class="en">Yazan's Camel</div><p>دوس على الشاشة عشان الجمل ينط 🐪</p><p>دوس مرتين وهو في الهوا عشان ينط أعلى</p><p>اجمع البلح واهرب من الصبار 🌵</p><p class="tip">كل مرحلة أصعب من اللي قبلها، وفيها مفاجآت جديدة 🦅🦂</p><button class="go" id="play">يلا نجري</button><br><button class="go sm" id="shopB">🐪 جِمالي (<span id="bankS">٠</span> 🌴)</button> <button class="go sm" id="giftB">🎁 هدية اليوم<i id="gdot" hidden></i></button><p class="tip">📱 لف الموبايل بالعرض عشان تشوف أحسن</p><p class="tip" id="bestS"></p><p class="tip"><a href="privacy.html">سياسة الخصوصية</a></p><p class="credit">Directed by Mostafa Gamal</p></div></div>
- <div class="ov" id="shop" hidden><div class="box"><h1 style="font-size:36px">اختار جملك</h1><p>عندك <b id="bank2">٠</b> بلحة 🌴</p><div class="skins" id="skins"></div><button class="go" id="shopX">رجوع</button></div></div>
- <div class="ov" id="over" hidden><div class="box"><h1>برافو!</h1><div class="big" id="final"></div><p id="stg"></p><p id="sum"></p><p id="rec"></p><button class="go" id="rev">🎬 إعلان قصير = كمّل ❤️</button><br><button class="go sm" id="again">العب تاني</button><br><button class="go sm" id="home">القايمة</button></div></div>
+ <div class="ov" id="start"><div class="box"><h1>جمل يزن</h1><div class="en">Yazan's Camel</div><p>دوس على الشاشة عشان الجمل ينط 🐪</p><p>دوس مرتين وهو في الهوا عشان ينط أعلى</p><p>اجمع البلح واهرب من الصبار 🌵</p><p class="tip">كل مرحلة أصعب من اللي قبلها، وفيها مفاجآت جديدة 🦅🦂</p><button class="go" id="play">يلا نجري</button><br><button class="go sm" id="shopB">🐪 جِمالي (<span id="bankS">٠</span> 🌴)</button> <button class="go sm" id="giftB">🎁 هدية اليوم<i id="gdot" hidden></i></button> <button class="go sm" id="misB">📋 مهام النهارده<i id="mdot" hidden></i></button><p class="tip">📱 لف الموبايل بالعرض عشان تشوف أحسن</p><p class="tip" id="bestS"></p><p class="tip"><a href="privacy.html">سياسة الخصوصية</a></p><p class="credit">Directed by Mostafa Gamal</p></div></div>
+ <div class="ov" id="shop" hidden><div class="box"><h1 style="font-size:36px">اختار جملك</h1><p>عندك <b id="bank2">٠</b> بلحة 🌴</p><div class="skins" id="skins"></div><h2 class="uph">⚡ طوّر المساعدات</h2><div class="ups" id="ups"></div><button class="go" id="shopX">رجوع</button></div></div>
+ <div class="ov" id="over" hidden><div class="box"><h1>برافو!</h1><div class="big" id="final"></div><p id="stg"></p><p id="sum"></p><p id="rec"></p><p class="mnew" id="mnew" hidden>✅ خلّصت مهمة! خد جايزتها من المهام</p><button class="go" id="rev">🎬 إعلان قصير = كمّل ❤️</button><br><button class="go sm" id="shr" hidden>📤 شارك رقمك</button><br><button class="go sm" id="again">العب تاني</button><br><button class="go sm" id="home">القايمة</button></div></div>
 <div class="ov" id="age" hidden><div class="box agebox"><h1>أهلًا بيك! 👋</h1><p>اتولدت سنة كام؟</p><select id="ageY" aria-label="سنة الميلاد"></select><button class="go" id="ageOk" disabled>تمام</button></div></div>
 <div class="ov" id="gift" hidden><div class="box giftbox"><h1>🎁 هدية اليوم</h1><div class="gtiles" id="gtiles"></div><div id="gmsg"></div><div class="grow" id="gbtns"><button class="go" id="gx2">🎬 إعلان قصير = الهدية ×٢</button><button class="go sm" id="gx1">خد الهدية</button></div><button class="go sm" id="gclose" hidden>رجوع</button></div></div>
+ <div class="ov" id="mis" hidden><div class="box misbox"><h1>📋 مهام النهارده</h1><p class="tip">كل يوم 3 مهام جديدة، وكل مهمة ليها جايزة بلح 🌴</p><div id="mlist"></div><button class="go" id="misX">رجوع</button></div></div>
  <div class="ov" id="paused" hidden><div class="box"><h1>استراحة</h1><button class="go" id="resume">كمّل</button><br><button class="go sm" id="quit">القايمة</button></div></div>
 </div>
 <script>
@@ -124,14 +140,15 @@ const SKINS=[{id:'plain',n:'جمل يزن',e:'🐪',p:0},{id:'fez',n:'الطرب
 let bank=store.get('bank',0),owned=store.get('owned',['plain']),skin=store.get('skin','plain');
 
 let st='menu',cam,obs,dts,pws,parts,speed,dist,dates,hearts,inv,shield,magnet,nextO,spawnD,spawnP,t=0,best=store.get('best',0),last=0;
-let stage=0,bt,stars=[],banked=0,revived=false,overs=0;
+let stage=0,bt,stars=[],banked=0,revived=false,overs=0,runPw=0,misPw=0,misDates=0,misRun=false;
+let up=store.get('up',{shield:0,magnet:0});
 for(let i=0;i<40;i++)stars.push([Math.random(),Math.random()*.7,Math.random()*1.5+.5]);
 function banner(m,sub){const b=$('lvl');b.innerHTML=m+(sub?'<small>'+sub+'</small>':'');b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';clearTimeout(bt);bt=setTimeout(()=>b.hidden=true,sub?2600:1600)}
-function reset(){banked=0;revived=false;cam={x:80,y:GROUND,vy:0,jumps:0};obs=[];dts=[];pws=[];parts=[];speed=200;stage=0;dist=0;dates=0;hearts=3;inv=0;shield=0;magnet=0;nextO=W+260;spawnD=.6;spawnP=18;hud()}
+function reset(){banked=0;revived=false;runPw=0;misPw=0;misDates=0;misRun=false;cam={x:80,y:GROUND,vy:0,jumps:0};obs=[];dts=[];pws=[];parts=[];speed=200;stage=0;dist=0;dates=0;hearts=3;inv=0;shield=0;magnet=0;nextO=W+260;spawnD=.6;spawnP=18;hud()}
 function hud(){$('hearts').textContent='❤️'.repeat(hearts)+'🤍'.repeat(Math.max(0,3-hearts));$('dates').textContent=ar(dates);$('dist').textContent=ar(Math.floor(dist));
  const a=stageStart(stage),b=stageStart(stage+1);$('stageT').textContent='المرحلة '+ar(stage+1)+' '+TIMES[stage%5].e;$('sbar').style.width=Math.min(100,(dist-a)/(b-a)*100)+'%';
  $('pw').innerHTML=(shield>0?'<div class="pill">🛡️ '+ar(Math.ceil(shield))+'</div>':'')+(magnet>0?'<div class="pill">🧲 '+ar(Math.ceil(magnet))+'</div>':'')}
-function menuInfo(){$('bestS').textContent=best?'أحسن نتيجة: '+ar(best)+' متر':'';$('bankS').textContent=ar(bank);try{$('gdot').hidden=!Gift.ready()}catch(e){}}
+function menuInfo(){$('bestS').textContent=best?'أحسن نتيجة: '+ar(best)+' متر':'';$('bankS').textContent=ar(bank);try{$('gdot').hidden=!Gift.ready()}catch(e){}try{$('mdot').hidden=!misReady()}catch(e){}}
 menuInfo();
 function jump(){if(st!=='play')return;if(cam.jumps<2){cam.vy=cam.jumps?-640:-760;cam.jumps++;tone(cam.jumps>1?[700,900]:[500,700])}}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
@@ -155,7 +172,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if
 addEventListener('popstate',()=>{if(st==='play')pause()});
 
 /* المحل */
-function renderShop(){$('bank2').textContent=ar(bank);$('skins').innerHTML=SKINS.map(s=>{const has=owned.includes(s.id);return`<button class="sk ${skin===s.id?'on':''}" data-id="${s.id}" ${!has&&bank<s.p?'disabled':''}><span class="e">${s.e}</span>${s.n}<br><small>${has?(skin===s.id?'✔ مختار':'اختار'):ar(s.p)+' 🌴'}</small></button>`}).join('')}
+function renderShop(){renderUps();$('bank2').textContent=ar(bank);$('skins').innerHTML=SKINS.map(s=>{const has=owned.includes(s.id);return`<button class="sk ${skin===s.id?'on':''}" data-id="${s.id}" ${!has&&bank<s.p?'disabled':''}><span class="e">${s.e}</span>${s.n}<br><small>${has?(skin===s.id?'✔ مختار':'اختار'):ar(s.p)+' 🌴'}</small></button>`}).join('')}
 $('shopB').onclick=()=>{renderShop();show('shop')};$('shopX').onclick=()=>{menuInfo();show('start')};
 $('skins').onclick=e=>{const b=e.target.closest('.sk');if(!b||b.disabled)return;const s=SKINS.find(x=>x.id===b.dataset.id);
  if(!owned.includes(s.id)){if(bank<s.p)return;bank-=s.p;owned.push(s.id);store.set('bank',bank);store.set('owned',owned);tone([660,880,1100])}
@@ -164,7 +181,7 @@ $('skins').onclick=e=>{const b=e.target.closest('.sk');if(!b||b.disabled)return;
 function end(){st='over';const d=Math.floor(dist),nb=d>best;if(nb){best=d;store.set('best',best)}
  bank+=dates-banked;banked=dates;store.set('bank',bank);$('rev').hidden=revived;
  $('final').textContent=ar(d)+' متر';$('stg').textContent='وصلت للمرحلة '+ar(stage+1)+' '+TIMES[stage%5].e;$('sum').textContent='جمعت '+ar(dates)+' بلحة 🌴 (معاك '+ar(bank)+')';$('rec').textContent=nb?'🏆 رقم قياسي جديد!':'أحسن نتيجة: '+ar(best)+' متر';
- $('stageBox').hidden=true;show('over');tone([660,520,440,660],'triangle',.25)}
+ $('stageBox').hidden=true;$('mnew').hidden=!misEnd(d);$('shr').hidden=!canShare();$('shr').textContent='📤 شارك رقمك';show('over');tone([660,520,440,660],'triangle',.25)}
 
 /* الصعوبة بتزيد بنعومة جوه كل مرحلة كمان */
 function diff(){const a=stageStart(stage),b=stageStart(stage+1);return stage+Math.min(1,(dist-a)/(b-a))}
@@ -216,8 +233,8 @@ function update(dt){
    if(shield>0){shield=0;inv=1;tone([900,600],'sine',.2);for(let i=0;i<10;i++)parts.push({x:cam.x,y:cam.y-40,vx:(Math.random()-.5)*300,vy:-Math.random()*250,l:.6,c:'#7cc4ff'});continue}
    hearts--;inv=1.4;hud();tone([300,200],'square',.2);if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){};if(hearts<=0)return end()}}
  for(const d of dts){if(!d.got&&Math.abs(d.x-cam.x-10)<34&&Math.abs(d.y-(cam.y-34))<38){d.got=true;dates+=d.v;tone(d.v>1?[880,1175,1568]:[880,1175],'sine',.12);for(let i=0;i<(d.v>1?12:6);i++)parts.push({x:d.x,y:d.y,vx:(Math.random()-.5)*160,vy:-Math.random()*160,l:.5,c:'#ffd65a'})}}
- for(const p of pws){if(!p.got&&Math.abs(p.x-cam.x-10)<36&&Math.abs(p.y-(cam.y-34))<44){p.got=true;tone([660,990,1320],'sine',.2);
-  if(p.k==='heart'){hearts=Math.min(3,hearts+1);banner('قلب زيادة ❤️')}else if(p.k==='shield'){shield=7;banner('درع 🛡️','أول خبطة مش هتأثر')}else{magnet=8;banner('مغناطيس 🧲','البلح هييجي لحد عندك')}}}
+ for(const p of pws){if(!p.got&&Math.abs(p.x-cam.x-10)<36&&Math.abs(p.y-(cam.y-34))<44){p.got=true;runPw++;tone([660,990,1320],'sine',.2);
+  if(p.k==='heart'){hearts=Math.min(3,hearts+1);banner('قلب زيادة ❤️')}else if(p.k==='shield'){shield=7+2*up.shield;banner('درع 🛡️','أول خبطة مش هتأثر')}else{magnet=8+2*up.magnet;banner('مغناطيس 🧲','البلح هييجي لحد عندك')}}}
  parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.l-=dt});parts=parts.filter(p=>p.l>0);
  hud()}
 
@@ -337,9 +354,46 @@ $('gclose').onclick=()=>{$('gift').hidden=true;GIFT_AFTER()};$('giftB').onclick=
 $('ageY').onchange=()=>{$('ageOk').disabled=!$('ageY').value};
 $('ageOk').onclick=()=>{if(!$('ageY').value)return;const g=AgeGate.group(+$('ageY').value);AgeGate.set(g);$('age').hidden=true;Ads.start(g==='kid');if(Gift.ready())openGift()};
 function gateStart(){const a=AgeGate.get();if(a){Ads.start(a==='kid');if(Gift.ready())openGift()}else{$('ageY').innerHTML=AgeGate.years();$('age').hidden=false}}
+
+/* ===== شارك نتيجتك: بيظهر بس للي 13 وأكبر ===== */
+const canShare=()=>{try{return localStorage.getItem(KEY_AGE)==='teen'}catch(e){return false}};
+async function shareIt(text,url){const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Share;
+ try{if(P){await P.share({text,url,dialogTitle:'شارك'});return 'ok'}
+  if(navigator.share){await navigator.share({text,url});return 'ok'}
+  await navigator.clipboard.writeText(text+' '+url);return 'copied'}catch(e){return 'no'}}
+
+/* ===== المهام اليومية: 3 مهام كل يوم، نفس المهام طول اليوم ===== */
+const MPOOL=[['dates',25,30],['dates',40,50],['dates',60,70],['dist',400,30],['dist',800,50],['dist',1500,80],['stage',3,30],['stage',5,50],['stage',7,80],['pw',2,30],['pw',4,50],['runs',3,30],['runs',5,50],['total',80,40],['total',150,70]];
+const MTXT={dates:n=>'اجمع '+ar(n)+' بلحة في جولة واحدة',dist:n=>'اجري '+ar(n)+' متر في جولة واحدة',stage:n=>'وصّل للمرحلة '+ar(n),pw:n=>'خد '+ar(n)+' مساعدات (درع أو مغناطيس أو قلب)',runs:n=>'العب '+ar(n)+' جولات',total:n=>'اجمع '+ar(n)+' بلحة النهارده'};
+function misLoad(){let m=store.get('mis',null);const d=Gift.day();
+ if(!m||m.day!==d){let seed=[...d].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const rn=()=>(seed=(seed*1103515245+12345)>>>0)/4294967296;
+  const kinds=[...new Set(MPOOL.map(x=>x[0]))],ks=[];while(ks.length<3){const k=kinds[rn()*kinds.length|0];if(!ks.includes(k))ks.push(k)}
+  m={day:d,list:ks.map(k=>{const o=MPOOL.filter(x=>x[0]===k);const c=o[rn()*o.length|0];return{k,n:c[1],r:c[2],p:0,c:false}})};store.set('mis',m)}
+ return m}
+function misReady(){return misLoad().list.some(x=>x.p>=x.n&&!x.c)}
+/* بيتنادي في آخر كل جولة، وبيرجع true لو مهمة جديدة خلصت */
+function misEnd(d){const m=misLoad();let nw=false;
+ m.list.forEach(x=>{const was=x.p>=x.n;
+  if(x.k==='dates')x.p=Math.max(x.p,dates);else if(x.k==='dist')x.p=Math.max(x.p,d);else if(x.k==='stage')x.p=Math.max(x.p,stage+1);
+  else if(x.k==='pw')x.p+=runPw-misPw;else if(x.k==='runs')x.p+=misRun?0:1;else if(x.k==='total')x.p+=dates-misDates;
+  if(!was&&x.p>=x.n)nw=true});
+ misPw=runPw;misDates=dates;misRun=true;store.set('mis',m);return nw}
+function renderMis(){const m=misLoad();$('mlist').innerHTML=m.list.map((x,i)=>{const p=Math.min(x.p,x.n),done=x.p>=x.n;
+ return`<div class="mrow"><div><b>${MTXT[x.k](x.n)}</b><small>${ar(p)} / ${ar(x.n)} · جايزة ${ar(x.r)} 🌴</small><div class="mbar"><i style="width:${p/x.n*100}%"></i></div></div>${x.c?'<span class="mok">✔</span>':done?`<button class="go" data-i="${i}">خد</button>`:''}</div>`}).join('')}
+$('misB').onclick=()=>{renderMis();$('mis').hidden=false};
+$('misX').onclick=()=>{$('mis').hidden=true;menuInfo()};
+$('mlist').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const m=misLoad(),x=m.list[+b.dataset.i];if(!x||x.c||x.p<x.n)return;
+ x.c=true;store.set('mis',m);bank+=x.r;store.set('bank',bank);tone([660,880,1100]);renderMis()};
+/* ===== تطوير الدرع والمغناطيس: كل مستوى ثانيتين زيادة ===== */
+const UPC=[100,200,350,550],UPS=[{k:'shield',e:'🛡️',n:'الدرع',b:7},{k:'magnet',e:'🧲',n:'المغناطيس',b:8}];
+function renderUps(){$('ups').innerHTML=UPS.map(u=>{const l=up[u.k]||0,max=l>=UPC.length,c=UPC[l];
+ return`<button class="up" data-k="${u.k}" ${max||bank<c?'disabled':''}><span class="e">${u.e}</span><span>${u.n}: ${ar(u.b+2*l)} ثواني${max?'':' ← '+ar(u.b+2*l+2)}<small class="dots">${'●'.repeat(l)}${'○'.repeat(UPC.length-l)}</small></span><span>${max?'الآخر ✔':ar(c)+' 🌴'}</span></button>`}).join('')}
+$('ups').onclick=e=>{const b=e.target.closest('.up');if(!b||b.disabled)return;const k=b.dataset.k,l=up[k]||0;if(l>=UPC.length||bank<UPC[l])return;
+ bank-=UPC[l];up[k]=l+1;store.set('bank',bank);store.set('up',up);tone([660,880,1100]);renderShop()};
+$('shr').onclick=async()=>{const r=await shareIt('جريت '+Math.floor(dist)+' متر في جمل يزن 🐪 وجمعت '+dates+' بلحة. تقدر تكسر رقمي؟','https://mg910195-byte.github.io/yazans-camel/');if(r==='copied')$('shr').textContent='✓ اتنسخ'};
 reset();requestAnimationFrame(loop);gateStart();menuInfo();
 /* للاختبار بس */
-window.__camel={get s(){return{st,stage,dist,hearts,speed}},get obs(){return obs},get cam(){return cam},jump,set dist(v){dist=v},set hearts(v){hearts=v}};
+window.__camel={end:()=>end(),addDates:n=>{dates+=n},addPw:()=>{runPw++},set stage(v){stage=v},get s(){return{st,stage,dist,hearts,speed,shield,magnet}},get obs(){return obs},get cam(){return cam},jump,set dist(v){dist=v},set hearts(v){hearts=v}};
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
