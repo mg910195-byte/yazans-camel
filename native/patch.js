@@ -19,6 +19,8 @@ const bg = path.join(A, "app/build.gradle");
 let g = fs.readFileSync(bg, "utf8");
 if (!g.includes("play-services-ads")) g = g.replace(/dependencies\s*\{/, "dependencies {\n    implementation 'com.google.android.gms:play-services-ads:24.4.0'");
 if (!g.includes("user-messaging-platform")) g = g.replace(/dependencies\s*\{/, "dependencies {\n    implementation 'com.google.android.ump:user-messaging-platform:3.2.0'");
+// من غير ضغط الكود (R8): كان بيغيّر أسماء أجزاء Capacitor واللعبة تقفل أول ما تفتح
+g = g.replace(/minifyEnabled\s+true/g, "minifyEnabled false").replace(/shrinkResources\s+true/g, "shrinkResources false");
 g = g.replace(/versionCode\s+\d+/, "versionCode " + cfg.versionCode).replace(/versionName\s+"[^"]*"/, `versionName "${cfg.versionName}"`);
 fs.writeFileSync(bg, g);
 
@@ -29,6 +31,9 @@ if (!pr.includes("game-keep")) fs.writeFileSync(pg, pr + `
 # game-keep
 -keep class ${cfg.appId}.** { *; }
 -keep class com.google.android.gms.ads.** { *; }
+-keep class com.getcapacitor.** { *; }
+-keep class com.capacitorjs.** { *; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 `);
 
 // 4) Target SDK 36 على الأقل (شرط جوجل بلاي)
